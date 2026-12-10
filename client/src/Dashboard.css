@@ -149,3 +149,12 @@ button:hover {
     background: linear-gradient(135deg, #cc0000, #ff4444);
 }
 /* ADDED: Dashboard Styles Section - End */
+/* Message board */
+body { height: auto; min-height: 100vh; padding: 24px 0; box-sizing: border-box; }
+.dashboard textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #ff99c8; border-radius: 10px; font: inherit; resize: vertical; }
+.dashboard button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.message-list { list-style: none; padding: 0; text-align: left; max-height: 320px; overflow-y: auto; }
+.message-list li { padding: 12px; margin-bottom: 8px; background: #fff2f8; border-radius: 10px; overflow-wrap: anywhere; }
+.message-list small { display: block; margin-top: 4px; color: #73546d; }
+.message-list p { white-space: pre-wrap; margin-bottom: 0; }
+.refresh-btn { font-size: 13px; padding: 8px; margin-top: 0; }
