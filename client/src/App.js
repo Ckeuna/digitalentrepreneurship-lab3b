@@ -44,7 +44,7 @@ function App() {
             // MODIFIED: Changed endpoint from /submit to /register
             // NEW: Now sending password along with name and email
             const response = await axios.post('/register', { name, email, password });
-            console.log("Registration API response:", response);
+
             // Added fallback message in case response doesn't include a message
             setMessage(response.data.message || 'Verification code sent to your email!');
             setIsEmailSent(true); // Show verification step
@@ -62,7 +62,7 @@ function App() {
         try {
             // Makes API call to login endpoint with email and password
             const response = await axios.post('/login', { email, password });
-            console.log("Login API response:", response);
+
             
             if (response.data.success) {
                 // NEW: Store user name from response if available
@@ -105,12 +105,6 @@ function App() {
         setIsVerified(false);
     };
 
-    // NEW: Function to toggle between register and login modes
-    // This changes which form is displayed without changing page
-    const toggleAuthMode = () => {
-        setAuthMode(authMode === 'register' ? 'login' : 'register');
-        setMessage(''); // Clear any messages when switching modes
-    };
 
     // ==========================================
     // COMPONENT RENDERING FUNCTIONS

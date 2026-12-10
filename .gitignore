@@ -2,3 +2,8 @@
 */node_modules
 */dist
 */.env
+
+node_modules/
+client/build/
+.env.*
+!.env.example

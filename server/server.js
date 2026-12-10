@@ -5,7 +5,11 @@ const { createClient } = require('@supabase/supabase-js');
 require('dotenv').config();
 
 // Initialize Supabase client
-const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+const createSupabase = () => createClient(supabaseUrl, supabaseKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+});
 
 const app = express();
 app.use(express.json());
@@ -30,7 +34,7 @@ app.post('/register', async (req, res) => {
 
     try {
         // Register user in Supabase Auth
-        const { data, error } = await supabase.auth.signUp({
+        const { data, error } = await createSupabase().auth.signUp({
             email,
             password,
             options: { data: { name } } // Store additional user info
@@ -51,10 +55,10 @@ app.post('/login', async (req, res) => {
     console.log(`Received login request for email: ${email}`);
 
     try {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await createSupabase().auth.signInWithPassword({ email, password });
         if (error) throw error;
 
-        res.json({ success: true, message: 'Login successful', user: data.user });
+        res.json({ success: true, message: 'Login successful', user: data.user, name: data.user.user_metadata?.name || 'User' });
     } catch (error) {
         console.error('Login error:', error);
         res.status(401).json({ success: false, message: 'Invalid email or password' });
@@ -64,10 +68,10 @@ app.post('/login', async (req, res) => {
 // Email verification using 6-digit code
 app.post('/verify', async (req, res) => {
     const { email, verificationCode } = req.body;
-    console.log(`Verifying email: ${email} with code: ${verificationCode}`);
+    console.log("Received email verification request");
 
     try {
-        const { data, error } = await supabase.auth.verifyOtp({
+        const { data, error } = await createSupabase().auth.verifyOtp({
             email,
             token: verificationCode,
             type: 'signup'
