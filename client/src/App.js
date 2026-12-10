@@ -19,6 +19,7 @@ function App() {
     const [message, setMessage] = useState('');
     const [isEmailSent, setIsEmailSent] = useState(false);
     const [isVerified, setIsVerified] = useState(false);
+    const [accessToken, setAccessToken] = useState('');
     
     // NEW: Added authentication mode state to toggle between register and login
     // This controls which form is displayed to the user
@@ -66,7 +67,8 @@ function App() {
             
             if (response.data.success) {
                 // NEW: Store user name from response if available
-                setName(response.data.name || 'User'); // Use name from response or default to 'User'
+                setName(response.data.name || 'User');
+                setAccessToken(response.data.accessToken); // Use name from response or default to 'User'
                 setMessage('Login successful!');
                 // Skip verification for login and go straight to dashboard
                 setIsVerified(true); 
@@ -86,6 +88,7 @@ function App() {
             setMessage(response.data.message || 'Email verified successfully!');
             
             if (response.data.success) {
+                setAccessToken(response.data.accessToken);
                 setIsVerified(true); // Show dashboard
             }
         } catch (error) {
@@ -103,6 +106,7 @@ function App() {
         setVerificationCode('');
         setIsEmailSent(false);
         setIsVerified(false);
+        setAccessToken('');
     };
 
 
@@ -229,6 +233,7 @@ function App() {
                 <Dashboard 
                     name={name} 
                     email={email} 
+                    accessToken={accessToken}
                     onLogout={handleLogout} 
                 />
             )}
